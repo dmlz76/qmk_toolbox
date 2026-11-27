@@ -13,7 +13,9 @@ Plan: [PLAN.md](PLAN.md). Update this file at the end of each working session.
 | 5. Ubuntu work | Done (2026-11-16); `.deb` installed and verified on Ubuntu 26.04 with real keyboards |
 | 6. CI and docs | Done (2026-11-16); CI passed on GitHub for amd64 and arm64 |
 | 7. macOS app | Done (2026-11-17); installed from the `.dmg`, flash, HID console and key tester verified on macOS |
-| 8. Windows installer | Done (2026-11-18); installed on Windows 11 and briefly tried; flash, HID console and key tester verified from a checkout |
+| 8. Windows installer | Done (2026-11-18); installed on Windows 11; flash, HID console and key tester verified from a checkout, and with the installed app on 2026-11-26 |
+
+On 2026-11-26 the installed packages were checked on all three systems before upstreaming; see "Before upstreaming".
 
 ## Running the app
 
@@ -371,6 +373,26 @@ Known limitations:
 - **No per-device driver check.** The native app logs when a bootloader has the wrong driver; this port does not know which driver a device has.
 - **libusb is the native app's copy** (its version is not recorded there); the driver list is the native app's `drivers.txt`, so a new entry there reaches this installer too.
 - The installer shows no licence and bundles no licence texts for the flashers (the Linux package's `copyright` lists them).
+
+## Before upstreaming (2026-11-26)
+
+Decided with the user:
+
+- **Upstream:** the port goes to `qmk/qmk_toolbox` as a pull request from the company fork, `dimitrix-llc/qmk_toolbox`. That fork's branch is a copy of `qt-port` with `qt/PLAN.md`, `qt/PROGRESS.md` and `CLAUDE.md` filtered out of every commit; they stay on `qt-port` in `dmlz76/qmk_toolbox`. References to them (`qt/README.md`, commit messages) are removed in the copy.
+- **Commit trailers:** the `Co-Authored-By: Claude …` lines stay; the user found no QMK policy against them.
+
+Verified:
+
+- **Installed packages on all three systems** (by the user): the `.deb` on Ubuntu 26.04, the app from the macOS `.dmg`, and the app from the Windows installer. On each, an Atmel DFU keyboard was flashed (with the bundled qmk_flashutils dfu-programmer), and the Key Tester and HID Console worked.
+- 123 tests pass, 2 skipped, on the development Mac at `bb50a1d`, so step 8's test fix holds on macOS.
+- **CI on GitHub at `bb50a1d`**, the first run since the Windows commits (run 45946387537, through dmlz76/qmk_toolbox#1, reopened and closed again). Reopening the pull request also started a run on its old head, `df982b8`, which was cancelled. Every job passed: on both Linux jobs (amd64 and arm64), 123 tests pass and 2 are skipped with Ubuntu 26.04's PySide6 6.10.2, and the `.deb` was built, installed and started. The native Windows and macOS builds passed too; signing and publishing were skipped, as on every pull request.
+
+Cannot be verified with the hardware at hand:
+
+- The arm64 package with a keyboard (no arm64 Linux machine).
+- Any bootloader other than Atmel DFU, on any system. Serial bootloaders (Caterina, AVRISP, SAM-BA) and their port lookup, ModemManager, LUFA MS and the other bootloaders are covered only by unit tests of their command lines.
+
+These notes are not part of the upstream pull request, so its description has to carry what reviewers need from them: the flashers' licences (step 6), the CI Maintainer default, the macOS and Windows builds' known limitations (steps 7 and 8), and the publish steps and download links that only run once merged.
 
 ## Background
 
