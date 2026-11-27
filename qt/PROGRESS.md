@@ -378,7 +378,7 @@ Known limitations:
 
 Decided with the user:
 
-- **Upstream:** the port goes to `qmk/qmk_toolbox` as a pull request from the company fork, `dimitrix-llc/qmk_toolbox`. That fork's branch is a copy of `qt-port` with `qt/PLAN.md`, `qt/PROGRESS.md` and `CLAUDE.md` filtered out of every commit; they stay on `qt-port` in `dmlz76/qmk_toolbox`. References to them (`qt/README.md`, commit messages) are removed in the copy.
+- **Upstream:** a pull request to `qmk/qmk_toolbox` would come from the company fork, `dimitrix-llc/qmk_toolbox`. Its `qt-port` (pushed 2026-11-26, head `ff5b296`) is a copy of this branch with `qt/PLAN.md`, `qt/PROGRESS.md`, `qt/upstream/` and `CLAUDE.md` filtered out of every commit; they stay on `qt-port` in `dmlz76/qmk_toolbox`. References to them (`qt/README.md`, commit messages) are removed in the copy. `qt/upstream/make-upstream-copy.sh` makes the copy; the same input gives the same commits, so a newer copy is a fast-forward of the older one. The pull request is on hold (see #508 below); the draft description is `qt/upstream/pr-body.md`.
 - **Commit trailers:** the `Co-Authored-By: Claude …` lines stay; the user found no QMK policy against them.
 
 Verified:
@@ -391,6 +391,14 @@ Cannot be verified with the hardware at hand:
 
 - The arm64 package with a keyboard (no arm64 Linux machine).
 - Any bootloader other than Atmel DFU, on any system. Serial bootloaders (Caterina, AVRISP, SAM-BA) and their port lookup, ModemManager, LUFA MS and the other bootloaders are covered only by unit tests of their command lines.
+
+Upstream's position on a Linux version (read 2026-11-26):
+
+- #59 ("Linux ever?") was closed as not planned and locked in March 2025. The maintainers' blocker: the flashers they bundle are taken from distribution packages and are dynamically linked, so a Linux build would only work on some distributions. #396 (an Avalonia port) was closed for that reason in May 2024. tzarc wrote that they will not accept a solution that only works on a subset of distributions, since the QMK team would end up supporting it, and invited a fork that solves the concerns, which they "can look at potentially pulling" from.
+- The flasher part is answered: qmk_flashutils (QMK's own repository, created 2025-03-15) is statically linked. The distribution part is not: the `.deb` only targets Ubuntu 26.04 and later, and other distributions get no package.
+- #499 (2026-02-03), another Python/PySide6 port, was closed by its author the same day. #500 ("Linux version please", asking for an AppImage) is open.
+- **#508, tzarc's own draft** (opened 2026-05-04, last commit 2026-09-14): one Avalonia/.NET 10 app replacing both `macos/` and `windows/`, for Linux x64 and arm64, universal macOS and Windows x64, as self-contained binaries with qmk_flashutils, qmk_hidapi and qmk_udev bundled; betas on his fork (`tzarc/qmk_toolbox`, release `beta-xplat`). "Non-maintainers: Don't expect merge any time soon." tzarc has merged every pull request in 2026, so this is the maintainers' chosen direction, and a pull request for this port would compete with it.
+- Decided with the user (2026-11-26): ask the maintainers before opening a pull request, by commenting on #508 (GitHub has no direct messages, and Discussions are off for `qmk/qmk_toolbox`; QMK's Discord is the informal channel). The draft description, `qt/upstream/pr-body.md`, is kept in case it is still wanted.
 
 These notes are not part of the upstream pull request, so its description has to carry what reviewers need from them: the flashers' licences (step 6), the CI Maintainer default, the macOS and Windows builds' known limitations (steps 7 and 8), and the publish steps and download links that only run once merged.
 

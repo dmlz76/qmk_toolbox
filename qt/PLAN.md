@@ -52,4 +52,4 @@ A third implementation of QMK Toolbox, next to `macos/` (Swift/AppKit) and `wind
 
 - **arm64.** The package builds, and CI installs and starts it on an ARM runner, but it has not been used with a keyboard.
 - **Windows.** Unsigned (SmartScreen, Smart App Control on other PCs); not built in CI; no check that a bootloader has the right driver (the native app warns about that); x64 only.
-- **Upstreaming.** Decided 2026-11-26: a pull request to `qmk/qmk_toolbox` from the company fork `dimitrix-llc/qmk_toolbox`, without this file, PROGRESS.md and `CLAUDE.md` (see PROGRESS.md, "Before upstreaming").
+- **Upstreaming.** Decided 2026-11-26: a pull request to `qmk/qmk_toolbox` would come from the company fork `dimitrix-llc/qmk_toolbox`, without this file, PROGRESS.md, `upstream/` and `CLAUDE.md`. On hold: the maintainers are asked first, since tzarc's own #508 replaces both native apps with one cross-platform app (see PROGRESS.md, "Before upstreaming").
